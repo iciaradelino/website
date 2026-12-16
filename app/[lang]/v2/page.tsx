@@ -25,9 +25,12 @@ const CAROUSEL = [
   "anciano-palmeras",
 ];
 
-/** La foto grande de la sección de fotografías y las tres de debajo. */
-const FEATURED_PHOTO = "senal-mar";
-const PHOTO_ROW = ["rebano-ovejas", "calle-de-noche", "duna"];
+/**
+ * Fotos de la sección de fotografías: un mosaico a la derecha (una grande y dos
+ * pequeñas) y una fila de cinco debajo, a todo el ancho.
+ */
+const PHOTO_MOSAIC = ["senal-mar", "calle-de-noche", "rebano-ovejas"];
+const PHOTO_ROW = ["duna", "gasolinera-abandonada", "skater", "puerto-noche", "carretera-atardecer"];
 
 /** Las historias que se listan bajo la destacada (la destacada es la primera). */
 const LISTED_STORIES = ["el-limite-de-un-poeta", "algas", "la-incertidumbre-del-calor"];
@@ -43,7 +46,7 @@ export default async function V2Home({ params }: PageProps) {
   const films = getCortos(lang);
 
   const carousel = CAROUSEL.map((name) => byFile(photos, name)).filter((p): p is Photo => !!p);
-  const featuredPhoto = byFile(photos, FEATURED_PHOTO);
+  const mosaic = PHOTO_MOSAIC.map((name) => byFile(photos, name)).filter((p): p is Photo => !!p);
   const photoRow = PHOTO_ROW.map((name) => byFile(photos, name)).filter((p): p is Photo => !!p);
   const featured = stories[0];
   const listed = LISTED_STORIES.map((slug) => stories.find((s) => s.slug === slug)).filter(
@@ -82,7 +85,7 @@ export default async function V2Home({ params }: PageProps) {
         </section>
 
         {/* Historias */}
-        <section id="stories" className={`${styles.section} ${styles.divided}`}>
+        <section id="stories" className={`${styles.section} ${styles.stories} ${styles.divided}`}>
           <div className={ui.grid}>
             <div className={ui.head}>
               <h2 className={ui.h2}>{t.stories.heading}</h2>
@@ -119,6 +122,7 @@ export default async function V2Home({ params }: PageProps) {
               </ul>
             </div>
           </div>
+          <div className={styles.grass} aria-hidden />
         </section>
 
         {/* Fotografías */}
@@ -131,21 +135,29 @@ export default async function V2Home({ params }: PageProps) {
                 {t.photos.all(photos.length)}
               </Link>
             </div>
-            <div className={ui.body}>
-              {featuredPhoto?.src ? (
-                <Link href={v2Path(lang, "/fotos")} aria-label={featuredPhoto.alt}>
-                  <FadeIn className={styles.bigPhoto}>
-                    <Image src={featuredPhoto.src} alt="" fill sizes="(min-width: 761px) 60vw, 100vw" className={styles.cover} />
-                  </FadeIn>
-                </Link>
-              ) : null}
-            </div>
+            <ul className={`${ui.body} ${styles.mosaic}`}>
+              {mosaic.map((photo, i) => (
+                <li key={photo.id} className={i === 0 ? styles.mosaicBig : undefined}>
+                  <Link href={v2Path(lang, "/fotos")} aria-label={photo.alt} className={styles.photoLink}>
+                    <FadeIn className={styles.photoBox}>
+                      <Image
+                        src={photo.src!}
+                        alt=""
+                        fill
+                        sizes={i === 0 ? "(min-width: 761px) 40vw, 100vw" : "(min-width: 761px) 20vw, 50vw"}
+                        className={styles.cover}
+                      />
+                    </FadeIn>
+                  </Link>
+                </li>
+              ))}
+            </ul>
             <ul className={styles.photoRow}>
               {photoRow.map((photo) => (
                 <li key={photo.id}>
-                  <Link href={v2Path(lang, "/fotos")} aria-label={photo.alt}>
-                    <FadeIn className={styles.smallPhoto}>
-                      <Image src={photo.src!} alt="" fill sizes="(min-width: 761px) 30vw, 50vw" className={styles.cover} />
+                  <Link href={v2Path(lang, "/fotos")} aria-label={photo.alt} className={styles.photoLink}>
+                    <FadeIn className={styles.photoBox}>
+                      <Image src={photo.src!} alt="" fill sizes="(min-width: 761px) 20vw, 50vw" className={styles.cover} />
                     </FadeIn>
                   </Link>
                 </li>

@@ -15,6 +15,32 @@
   container-type: size;
 }
 
+/*
+ * Las fotos de los lados se funden hacia los bordes en lugar de cortarse: la
+ * máscara es opaca justo sobre la foto central y se vuelve transparente hacia
+ * cada borde.
+ */
+.track {
+  --main: min(calc(100cqh * 0.75), 62cqw);
+  --edge: calc(50cqw - var(--main) / 2);
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--edge),
+    #000 calc(100cqw - var(--edge)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--edge),
+    #000 calc(100cqw - var(--edge)),
+    transparent 100%
+  );
+}
+
 .slide {
   --sw: min(calc(100cqh * 0.75), 62cqw);
   position: absolute;
@@ -93,8 +119,10 @@
 }
 
 @media (max-width: 760px) {
-  .slide {
+  .slide,
+  .track {
     --sw: min(calc(100cqh * 0.75), 74cqw);
+    --main: min(calc(100cqh * 0.75), 74cqw);
   }
 
   .bar {

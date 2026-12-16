@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { LOCALE_COOKIE, locales, type Lang } from "@/lib/i18n";
 import { useLang } from "@/lib/useLang";
 import { getCopy, v2Path } from "@/lib/v2/copy";
@@ -108,11 +108,16 @@ export function Header() {
         {open ? t.nav.close : t.nav.menu}
       </button>
 
-      <div id="v2-menu" className={`${styles.panel} ${open ? styles.panelOpen : ""}`} hidden={!open}>
+      <div
+        id="v2-menu"
+        className={`${styles.panel} ${open ? styles.panelOpen : ""}`}
+        aria-hidden={!open}
+        inert={!open}
+      >
         <nav aria-label={t.base.nav.main}>
           <ul className={styles.panelLinks}>
-            {links.map((link) => (
-              <li key={link.href}>
+            {links.map((link, i) => (
+              <li key={link.href} style={{ "--i": i } as CSSProperties}>
                 <Link href={link.href} className={styles.panelLink} onClick={() => setOpen(false)}>
                   {link.label}
                 </Link>

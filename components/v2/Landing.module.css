@@ -76,6 +76,21 @@
   scroll-margin-top: var(--header-h);
 }
 
+/* Historias: una tira de hierba alta a plumilla, como el bosque del pie, crece desde abajo. */
+.stories {
+  padding-bottom: 168px;
+}
+
+.grass {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(90px, 10vw, 150px);
+  background: var(--grass-image) center bottom / cover no-repeat;
+  pointer-events: none;
+}
+
 /* Una línea fina, dentro de los márgenes, separa cada sección de la anterior. */
 .divided {
   position: relative;
@@ -164,27 +179,56 @@
   padding: 64px 0;
 }
 
-.bigPhoto {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  max-height: calc(100svh - 420px);
-  min-height: 280px;
-  width: 100%;
-  background: var(--rule);
+/* Mosaico: la grande ocupa dos columnas y dos filas; las otras dos, a su derecha. */
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--g);
+}
+
+.mosaic li {
+  aspect-ratio: 3 / 2;
+}
+
+.mosaic .mosaicBig {
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: auto;
 }
 
 .photoRow {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--g);
-  margin-top: 40px;
+  margin-top: var(--g);
 }
 
-.smallPhoto {
+.photoRow li {
+  aspect-ratio: 3 / 2;
+}
+
+.photoLink,
+.photoBox {
   position: relative;
-  aspect-ratio: 16 / 9;
+  display: block;
+  height: 100%;
+}
+
+.photoBox {
   background: var(--rule);
+}
+
+.photoBox img {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photoLink:hover .photoBox img {
+  transform: scale(1.03);
+}
+
+.photoBox {
+  overflow: hidden;
 }
 
 /* Cortos: siempre sobre negro. */
@@ -340,6 +384,10 @@
     padding: 48px 0;
   }
 
+  .stories {
+    padding-bottom: 104px;
+  }
+
   .firstLine {
     font-size: 28px;
   }
@@ -362,22 +410,22 @@
     grid-row: 2;
   }
 
-  .bigPhoto {
-    max-height: none;
-    min-height: 0;
+  .mosaic {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--g);
+  }
+
+  .mosaic .mosaicBig {
+    grid-row: auto;
+    aspect-ratio: 16 / 9;
   }
 
   .photoRow {
     grid-template-columns: 1fr 1fr;
-    margin-top: var(--g);
   }
 
-  .photoRow li:nth-child(3) {
+  .photoRow li:nth-child(5) {
     display: none;
-  }
-
-  .smallPhoto {
-    aspect-ratio: 4 / 5;
   }
 
   .aboutPhoto,

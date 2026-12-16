@@ -64,6 +64,10 @@
   font-size: 20px;
   line-height: 1.65;
   white-space: pre-line;
+  /* Justificado, con guiones para que no queden huecos grandes entre palabras. */
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 .text p + p {

@@ -32,6 +32,7 @@ export function HeroCarousel({ photos }: { photos: Photo[] }) {
       aria-roledescription="carousel"
     >
       <div className={styles.stage}>
+        <div className={styles.track}>
         {photos.map((photo, i) => {
           // Distancia al centro, de -n/2 a n/2: -1 es la anterior y 1 la siguiente.
           const d = ((i - active + n + Math.floor(n / 2)) % n) - Math.floor(n / 2);
@@ -56,6 +57,7 @@ export function HeroCarousel({ photos }: { photos: Photo[] }) {
             </div>
           );
         })}
+        </div>
       </div>
       <div className={styles.progress} aria-hidden>
         {photos.map((photo, i) => (

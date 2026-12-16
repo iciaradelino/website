@@ -17,6 +17,7 @@
   --accent: #2f6b4a;
   --screen-accent: #a9c7b1;
   --forest-image: url("/v2/forest-light.svg");
+  --grass-image: url("/v2/grass-light.svg");
   --serif: var(--font-v2-serif), "Newsreader", Georgia, serif;
   --sans: var(--font-sans), "Source Sans 3", system-ui, sans-serif;
   /* Retícula de 12 columnas: márgenes, separación y alto de la cabecera. */
@@ -40,6 +41,7 @@
     --rule: #3a3a37;
     --accent: #8fc2a0;
     --forest-image: url("/v2/forest-dark.svg");
+    --grass-image: url("/v2/grass-dark.svg");
   }
 }
 
