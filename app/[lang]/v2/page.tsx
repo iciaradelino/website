@@ -26,11 +26,21 @@ const CAROUSEL = [
 ];
 
 /**
- * Fotos de la sección de fotografías: un mosaico a la derecha (una grande y dos
- * pequeñas) y una fila de cinco debajo, a todo el ancho.
+ * Fotos de la sección de fotografías, todas sobre la retícula de 12 columnas:
+ * una grande (6 columnas × 2 filas), dos cuadradas a su derecha y una fila de
+ * seis cuadradas debajo (2 columnas cada una), así todos los bordes coinciden.
  */
-const PHOTO_MOSAIC = ["senal-mar", "calle-de-noche", "rebano-ovejas"];
-const PHOTO_ROW = ["duna", "gasolinera-abandonada", "skater", "puerto-noche", "carretera-atardecer"];
+const SECTION_PHOTOS = [
+  "senal-mar",
+  "calle-de-noche",
+  "rebano-ovejas",
+  "duna",
+  "gasolinera-abandonada",
+  "skater",
+  "puerto-noche",
+  "carretera-atardecer",
+  "local-de-noche",
+];
 
 /** Las historias que se listan bajo la destacada (la destacada es la primera). */
 const LISTED_STORIES = ["el-limite-de-un-poeta", "algas", "la-incertidumbre-del-calor"];
@@ -46,8 +56,7 @@ export default async function V2Home({ params }: PageProps) {
   const films = getCortos(lang);
 
   const carousel = CAROUSEL.map((name) => byFile(photos, name)).filter((p): p is Photo => !!p);
-  const mosaic = PHOTO_MOSAIC.map((name) => byFile(photos, name)).filter((p): p is Photo => !!p);
-  const photoRow = PHOTO_ROW.map((name) => byFile(photos, name)).filter((p): p is Photo => !!p);
+  const sectionPhotos = SECTION_PHOTOS.map((name) => byFile(photos, name)).filter((p): p is Photo => !!p);
   const featured = stories[0];
   const listed = LISTED_STORIES.map((slug) => stories.find((s) => s.slug === slug)).filter(
     (s): s is (typeof stories)[number] => !!s,
@@ -85,7 +94,7 @@ export default async function V2Home({ params }: PageProps) {
         </section>
 
         {/* Historias */}
-        <section id="stories" className={`${styles.section} ${styles.stories} ${styles.divided}`}>
+        <section id="stories" className={`${styles.section} ${styles.stories}`}>
           <div className={ui.grid}>
             <div className={ui.head}>
               <h2 className={ui.h2}>{t.stories.heading}</h2>
@@ -128,36 +137,25 @@ export default async function V2Home({ params }: PageProps) {
         {/* Fotografías */}
         <section id="photographs" className={`${styles.section} ${styles.photos} ${styles.divided}`}>
           <div className={ui.grid}>
-            <div className={ui.head}>
+            <div className={`${ui.head} ${styles.photosHead}`}>
               <h2 className={ui.h2}>{t.photos.heading}</h2>
               <p className={ui.line}>{t.photos.line}</p>
               <Link href={v2Path(lang, "/fotos")} className={ui.textLink}>
                 {t.photos.all(photos.length)}
               </Link>
             </div>
-            <ul className={`${ui.body} ${styles.mosaic}`}>
-              {mosaic.map((photo, i) => (
-                <li key={photo.id} className={i === 0 ? styles.mosaicBig : undefined}>
+            <ul className={styles.photoGrid}>
+              {sectionPhotos.map((photo, i) => (
+                <li key={photo.id}>
                   <Link href={v2Path(lang, "/fotos")} aria-label={photo.alt} className={styles.photoLink}>
                     <FadeIn className={styles.photoBox}>
                       <Image
                         src={photo.src!}
                         alt=""
                         fill
-                        sizes={i === 0 ? "(min-width: 761px) 40vw, 100vw" : "(min-width: 761px) 20vw, 50vw"}
+                        sizes={i === 0 ? "(min-width: 761px) 45vw, 100vw" : "(min-width: 761px) 15vw, 50vw"}
                         className={styles.cover}
                       />
-                    </FadeIn>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <ul className={styles.photoRow}>
-              {photoRow.map((photo) => (
-                <li key={photo.id}>
-                  <Link href={v2Path(lang, "/fotos")} aria-label={photo.alt} className={styles.photoLink}>
-                    <FadeIn className={styles.photoBox}>
-                      <Image src={photo.src!} alt="" fill sizes="(min-width: 761px) 20vw, 50vw" className={styles.cover} />
                     </FadeIn>
                   </Link>
                 </li>

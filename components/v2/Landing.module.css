@@ -78,7 +78,8 @@
 
 /* Historias: una tira de hierba alta a plumilla, como el bosque del pie, crece desde abajo. */
 .stories {
-  padding-bottom: 168px;
+  position: relative;
+  padding-bottom: 240px;
 }
 
 .grass {
@@ -174,38 +175,49 @@
   text-align: right;
 }
 
-/* Fotografías */
+/* Fotografías: más aire arriba para separarla de la hierba. */
 .photos {
-  padding: 64px 0;
+  padding: 120px 0 64px;
 }
 
-/* Mosaico: la grande ocupa dos columnas y dos filas; las otras dos, a su derecha. */
-.mosaic {
+/*
+ * Las fotos usan la misma retícula de 12 columnas que el resto de la página,
+ * así sus bordes caen sobre las mismas líneas: la grande ocupa las columnas 5
+ * a 10 en dos filas; dos cuadradas, las columnas 11 y 12; y debajo, seis
+ * cuadradas de dos columnas cada una. El título comparte las columnas 1 a 4.
+ */
+.photoGrid {
+  grid-column: 1 / -1;
+  grid-row: 1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--g);
 }
 
-.mosaic li {
-  aspect-ratio: 3 / 2;
+.photoGrid li {
+  grid-column: span 2;
+  aspect-ratio: 1 / 1;
 }
 
-.mosaic .mosaicBig {
-  grid-column: span 2;
-  grid-row: span 2;
+.photoGrid li:nth-child(1) {
+  grid-column: 5 / span 6;
+  grid-row: 1 / span 2;
   aspect-ratio: auto;
 }
 
-.photoRow {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--g);
-  margin-top: var(--g);
+.photoGrid li:nth-child(2),
+.photoGrid li:nth-child(3) {
+  grid-column: 11 / span 2;
 }
 
-.photoRow li {
-  aspect-ratio: 3 / 2;
+.photoGrid li:nth-child(4) {
+  grid-column: 1 / span 2;
+}
+
+/* El título de la sección queda encima de la retícula de fotos, en su hueco. */
+.photos .photosHead {
+  grid-row: 1;
+  z-index: 1;
 }
 
 .photoLink,
@@ -385,7 +397,11 @@
   }
 
   .stories {
-    padding-bottom: 104px;
+    padding-bottom: 150px;
+  }
+
+  .photos {
+    padding-top: 72px;
   }
 
   .firstLine {
@@ -410,21 +426,24 @@
     grid-row: 2;
   }
 
-  .mosaic {
+  .photoGrid {
+    grid-row: 2;
     grid-template-columns: 1fr 1fr;
-    gap: var(--g);
   }
 
-  .mosaic .mosaicBig {
+  .photoGrid li,
+  .photoGrid li:nth-child(n) {
+    grid-column: auto;
     grid-row: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .photoGrid li:nth-child(1) {
+    grid-column: 1 / -1;
     aspect-ratio: 16 / 9;
   }
 
-  .photoRow {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .photoRow li:nth-child(5) {
+  .photoGrid li:nth-child(n + 6) {
     display: none;
   }
 
