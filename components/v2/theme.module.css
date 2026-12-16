@@ -13,6 +13,9 @@
   --screen-muted: #8c8c88;
   --screen-rule: #2a2a28;
   --pale-green: #a9c7b1;
+  /* Verde de acento, discreto: solo al pasar el ratón, en el foco y en algún control. */
+  --accent: #2f6b4a;
+  --screen-accent: #a9c7b1;
   --forest-image: url("/v2/forest-light.svg");
   --serif: var(--font-v2-serif), "Newsreader", Georgia, serif;
   --sans: var(--font-sans), "Source Sans 3", system-ui, sans-serif;
@@ -34,7 +37,8 @@
     --paper: #1a1a19;
     --ink: #ededea;
     --muted: #8f8f8b;
-    --rule: #2f2f2d;
+    --rule: #3a3a37;
+    --accent: #8fc2a0;
     --forest-image: url("/v2/forest-dark.svg");
   }
 }
@@ -80,7 +84,16 @@
   list-style: none;
 }
 
+:where(.root) :where(a, button) {
+  transition: color 0.2s ease;
+}
+
+.root ::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
 .root :focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }

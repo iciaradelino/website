@@ -82,7 +82,7 @@ export default async function V2Home({ params }: PageProps) {
         </section>
 
         {/* Historias */}
-        <section id="stories" className={`${styles.section} ${styles.stories}`}>
+        <section id="stories" className={`${styles.section} ${styles.divided}`}>
           <div className={ui.grid}>
             <div className={ui.head}>
               <h2 className={ui.h2}>{t.stories.heading}</h2>
@@ -122,7 +122,7 @@ export default async function V2Home({ params }: PageProps) {
         </section>
 
         {/* Fotografías */}
-        <section id="photographs" className={`${styles.section} ${styles.photos}`}>
+        <section id="photographs" className={`${styles.section} ${styles.photos} ${styles.divided}`}>
           <div className={ui.grid}>
             <div className={ui.head}>
               <h2 className={ui.h2}>{t.photos.heading}</h2>

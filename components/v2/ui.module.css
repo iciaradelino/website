@@ -44,7 +44,7 @@
 }
 
 .textLink:hover {
-  text-decoration-thickness: 2px;
+  color: var(--accent);
 }
 
 /* Cabecera de las páginas interiores. */

@@ -1,8 +1,18 @@
 .footer {
-  border-top: 1px solid var(--rule);
+  position: relative;
   background: var(--paper);
   color: var(--ink);
   overflow: hidden;
+}
+
+/* La misma línea fina que separa las secciones de la portada. */
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--m);
+  right: var(--m);
+  border-top: 1px solid var(--rule);
 }
 
 .columns {
@@ -67,9 +77,7 @@
 }
 
 .link:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
+  color: var(--accent);
 }
 
 .address {
@@ -78,8 +86,9 @@
   color: var(--muted);
 }
 
-.address:hover {
-  color: var(--ink);
+.address:hover,
+.small a:hover {
+  color: var(--accent);
 }
 
 /* El bosque: el dibujo del pie de la web actual, con el fondo de sus árboles del color del papel. */

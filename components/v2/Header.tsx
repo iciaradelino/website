@@ -18,6 +18,14 @@ export function Header() {
   const t = getCopy(lang);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // La misma página en el otro idioma: solo cambia el primer tramo de la ruta.
   const rest = pathname.slice(`/${lang}`.length);
@@ -63,7 +71,7 @@ export function Header() {
   );
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${scrolled || open ? styles.scrolled : ""}`}>
       <Link href={v2Path(lang)} className={styles.logo}>
         Yukan
       </Link>

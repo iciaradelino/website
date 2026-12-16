@@ -22,9 +22,10 @@
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
+  text-decoration-color: var(--screen-accent);
   color: var(--screen-ink);
 }
 
 .play:hover {
-  text-decoration-thickness: 2px;
+  color: var(--screen-accent);
 }

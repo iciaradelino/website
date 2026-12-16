@@ -34,6 +34,11 @@
   margin-bottom: 24px;
 }
 
+.back:hover,
+.backEnd:hover {
+  color: var(--accent);
+}
+
 .title {
   font-size: clamp(40px, 5vw, 72px);
   line-height: 1.02;

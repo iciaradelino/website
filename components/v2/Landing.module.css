@@ -53,7 +53,7 @@
 }
 
 .indexLink:hover .indexWord {
-  text-decoration-line: underline;
+  color: var(--accent);
 }
 
 .indexCount {
@@ -76,8 +76,18 @@
   scroll-margin-top: var(--header-h);
 }
 
-.stories {
-  border-top: 1px solid transparent;
+/* Una línea fina, dentro de los márgenes, separa cada sección de la anterior. */
+.divided {
+  position: relative;
+}
+
+.divided::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--m);
+  right: var(--m);
+  border-top: 1px solid var(--rule);
 }
 
 .featured {
@@ -94,14 +104,14 @@
   letter-spacing: -0.015em;
 }
 
-.featured:hover .firstLine {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.15em;
+.featured:hover .firstLine,
+.featured:hover .featuredTitle {
+  color: var(--accent);
 }
 
 .featuredTitle {
   font-size: 16px;
+  transition: color 0.2s ease;
 }
 
 .featuredSummary {
@@ -135,9 +145,7 @@
 }
 
 .storyRow:hover .storyTitle {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+  color: var(--accent);
 }
 
 .storySummary {
@@ -189,6 +197,10 @@
   color: var(--screen-muted);
 }
 
+.films a:hover {
+  color: var(--screen-accent);
+}
+
 .filmList {
   margin: 12px 0 4px;
 }
@@ -205,9 +217,18 @@
   color: var(--screen-muted);
 }
 
-.filmItemOn,
-.filmItem:hover {
+.filmItemOn {
   color: var(--screen-ink);
+}
+
+.filmItem:hover .filmTitle {
+  color: var(--screen-accent);
+}
+
+/* El corto que se ve, marcado con una línea verde a la izquierda. */
+.filmItemOn .filmTitle {
+  box-shadow: inset 2px 0 0 var(--screen-accent);
+  padding-left: 12px;
 }
 
 .filmTitle {
