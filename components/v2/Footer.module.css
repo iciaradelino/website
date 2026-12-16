@@ -82,12 +82,10 @@
   color: var(--ink);
 }
 
-/* El bosque: el mismo dibujo de la web actual, recortado por abajo. */
+/* El bosque: el dibujo del pie de la web actual, con el fondo de sus árboles del color del papel. */
 .forest {
   height: clamp(200px, 30vw, 460px);
-  background: url("/footer-forest.svg") center top / 100% auto no-repeat;
-  filter: var(--forest-filter);
-  opacity: 0.6;
+  background: var(--forest-image) center top / 100% auto no-repeat;
 }
 
 @media (max-width: 760px) {

@@ -13,7 +13,7 @@
   --screen-muted: #8c8c88;
   --screen-rule: #2a2a28;
   --pale-green: #a9c7b1;
-  --forest-filter: none;
+  --forest-image: url("/v2/forest-light.svg");
   --serif: var(--font-v2-serif), "Newsreader", Georgia, serif;
   --sans: var(--font-sans), "Source Sans 3", system-ui, sans-serif;
   /* Retícula de 12 columnas: márgenes, separación y alto de la cabecera. */
@@ -35,7 +35,7 @@
     --ink: #ededea;
     --muted: #8f8f8b;
     --rule: #2f2f2d;
-    --forest-filter: invert(0.88);
+    --forest-image: url("/v2/forest-dark.svg");
   }
 }
 
@@ -58,22 +58,24 @@
   }
 }
 
+/* Valores de partida con :where(), que no pesa: cualquier clase de un componente los sustituye. */
+:where(.root) :where(h1, h2, h3) {
+  margin: 0;
+}
+
+/* La letra de los títulos sí pesa más que la de globals.css (Geist Serif en la web actual). */
 .root h1,
 .root h2,
 .root h3 {
-  margin: 0;
   font-family: var(--serif);
   font-weight: 400;
 }
 
-.root p,
-.root ul,
-.root ol {
+:where(.root) :where(p, ul, ol) {
   margin: 0;
 }
 
-.root ul,
-.root ol {
+:where(.root) :where(ul, ol) {
   padding: 0;
   list-style: none;
 }
