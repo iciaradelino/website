@@ -1,0 +1,132 @@
+.list {
+  padding-bottom: 120px;
+}
+
+.band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 300px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #080908;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ededea;
+}
+
+/* Todas las fotos con el mismo tratamiento: algo apagadas para que se lea el texto. */
+.photo {
+  z-index: -2;
+  object-fit: cover;
+  filter: saturate(0.75) brightness(0.8) contrast(1.05);
+  transition: filter 0.6s ease;
+}
+
+/* Oscurece abajo y el lado del texto, con un velo del verde de la web. */
+.band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to right, rgba(8, 9, 8, 0.65) 0%, rgba(8, 9, 8, 0) 65%),
+    linear-gradient(to bottom, rgba(8, 9, 8, 0.1) 0%, rgba(8, 9, 8, 0.25) 55%, rgba(8, 9, 8, 0.85) 100%),
+    rgba(52, 82, 63, 0.18);
+}
+
+.right .band::before {
+  background:
+    linear-gradient(to left, rgba(8, 9, 8, 0.65) 0%, rgba(8, 9, 8, 0) 65%),
+    linear-gradient(to bottom, rgba(8, 9, 8, 0.1) 0%, rgba(8, 9, 8, 0.25) 55%, rgba(8, 9, 8, 0.85) 100%),
+    rgba(52, 82, 63, 0.18);
+}
+
+.band:hover .photo,
+.band:focus-visible .photo {
+  filter: saturate(0.9) brightness(0.92) contrast(1.05);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: calc(992px + 2 * var(--m));
+  padding: 44px var(--m);
+}
+
+.right .band {
+  justify-content: flex-end;
+}
+
+.right .content {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.excerpt {
+  font-family: var(--serif);
+  line-height: 1.18;
+  white-space: pre-line;
+  text-wrap: balance;
+}
+
+.large {
+  font-size: clamp(28px, 3.35vw, 48px);
+}
+
+.medium {
+  font-size: clamp(24px, 2.5vw, 36px);
+}
+
+.small {
+  font-size: clamp(20px, 1.95vw, 28px);
+}
+
+.title {
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--pale-green);
+}
+
+@media (max-width: 760px) {
+  .list {
+    padding-bottom: 72px;
+  }
+
+  .band {
+    min-height: 240px;
+  }
+
+  .content {
+    gap: 12px;
+    padding: 32px var(--m);
+  }
+
+  /* En el móvil todas a la izquierda. */
+  .right .band {
+    justify-content: flex-start;
+  }
+
+  .right .content {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .right .band::before {
+    background:
+      linear-gradient(to right, rgba(8, 9, 8, 0.65) 0%, rgba(8, 9, 8, 0) 65%),
+      linear-gradient(to bottom, rgba(8, 9, 8, 0.1) 0%, rgba(8, 9, 8, 0.25) 55%, rgba(8, 9, 8, 0.85) 100%),
+      rgba(52, 82, 63, 0.18);
+  }
+
+  .title {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo {
+    transition: none;
+  }
+}

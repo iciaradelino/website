@@ -1,0 +1,104 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+  padding: 0 var(--m);
+  background: var(--paper);
+}
+
+.logo {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.desktop {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.links {
+  display: flex;
+  gap: 40px;
+}
+
+.link {
+  font-size: 15px;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.link:hover,
+.active {
+  text-decoration: underline;
+}
+
+.lang {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.langCurrent {
+  font-weight: 700;
+}
+
+.langOption {
+  color: var(--muted);
+}
+
+.langOption:hover {
+  color: var(--ink);
+}
+
+.menuButton,
+.panel {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .logo {
+    font-size: 22px;
+  }
+
+  .desktop {
+    display: none;
+  }
+
+  .menuButton {
+    display: block;
+    padding: 8px 0;
+    font-size: 15px;
+  }
+
+  /* Menú del móvil: ocupa la pantalla bajo la cabecera. */
+  .panelOpen {
+    position: fixed;
+    inset: var(--header-h) 0 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 32px var(--m) 40px;
+    background: var(--paper);
+  }
+
+  .panelLinks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .panelLink {
+    font-family: var(--serif);
+    font-size: 44px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+}

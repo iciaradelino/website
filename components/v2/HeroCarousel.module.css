@@ -1,0 +1,114 @@
+.carousel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* El escenario mide lo que haya; la foto central se ajusta a su alto (3:4). */
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+}
+
+.slide {
+  --sw: min(calc(100cqh * 0.75), 62cqw);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--sw);
+  aspect-ratio: 3 / 4;
+  /* La vecina queda a 0,8: su centro está a media foto + separación + 0,4 fotos. */
+  transform: translate(calc(-50% + var(--d) * (var(--sw) * 0.9 + 24px)), -50%) scale(var(--s, 1));
+  transition:
+    transform 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.9s ease;
+  background: var(--rule);
+}
+
+.current {
+  --s: 1;
+  z-index: 2;
+  opacity: 1;
+}
+
+.side {
+  --s: 0.8;
+  z-index: 1;
+  opacity: 0.45;
+}
+
+.away {
+  --s: 0.6;
+  opacity: 0;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.progress {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding-top: 20px;
+}
+
+.bar {
+  position: relative;
+  width: 48px;
+  height: 2px;
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.done {
+  transform: scaleX(0);
+}
+
+.running {
+  animation: grow linear forwards;
+}
+
+.paused {
+  animation-play-state: paused;
+}
+
+@keyframes grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 760px) {
+  .slide {
+    --sw: min(calc(100cqh * 0.75), 74cqw);
+  }
+
+  .bar {
+    width: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transition: none;
+  }
+
+  .running {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
