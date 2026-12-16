@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./StoryAccordion.module.css";
 
 export type AccordionStory = {
@@ -12,18 +12,36 @@ export type AccordionStory = {
   summary: string;
   excerpt: string;
   minutes: number;
-  minRead: string;
 };
 
 /**
- * Historias de la portada: cada fila se abre para mostrar su primera frase y
- * un enlace para leerla, y se cierra al pulsarla de nuevo. Se abre una cada vez.
+ * Historias de la portada: cada fila se abre para mostrar su primera frase,
+ * que lleva a la historia, y se cierra al pulsarla de nuevo. Se abre una cada vez.
  */
-export function StoryAccordion({ stories, readLabel }: { stories: AccordionStory[]; readLabel: string }) {
+export function StoryAccordion({ stories }: { stories: AccordionStory[] }) {
   const [open, setOpen] = useState<string | null>(stories[0]?.id ?? null);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  // La lista reserva el alto de la historia abierta más larga, así abrir o
+  // cerrar no mueve lo que hay debajo.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const measure = () => {
+      const rows = [...list.querySelectorAll<HTMLElement>("[data-row]")];
+      const panels = [...list.querySelectorAll<HTMLElement>("[data-panel]")];
+      const closed = rows.reduce((sum, row) => sum + row.offsetHeight, 0) + rows.length;
+      const tallest = Math.max(0, ...panels.map((panel) => panel.scrollHeight));
+      list.style.minHeight = `${closed + tallest + 1}px`;
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(list.parentElement ?? list);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <ul className={styles.list}>
+    <ul ref={listRef} className={styles.list}>
       {stories.map((story) => {
         const isOpen = open === story.id;
         const panelId = `story-panel-${story.id}`;
@@ -33,6 +51,7 @@ export function StoryAccordion({ stories, readLabel }: { stories: AccordionStory
               <button
                 type="button"
                 className={styles.row}
+                data-row
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : story.id)}
@@ -49,16 +68,10 @@ export function StoryAccordion({ stories, readLabel }: { stories: AccordionStory
               </button>
             </h3>
             <div id={panelId} className={styles.panel} role="region" aria-label={story.title}>
-              <div className={styles.panelInner} inert={!isOpen}>
+              <div className={styles.panelInner} inert={!isOpen} data-panel>
                 <Link href={story.href} className={styles.firstLine} lang={story.lang}>
                   {story.excerpt}
                 </Link>
-                <p className={styles.meta}>
-                  <span>{story.minRead}</span>
-                  <Link href={story.href} className={styles.read}>
-                    {readLabel}
-                  </Link>
-                </p>
               </div>
             </div>
           </li>

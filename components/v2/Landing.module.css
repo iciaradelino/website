@@ -79,14 +79,7 @@
 /* Historias: una tira de hierba alta a plumilla, como el bosque del pie, crece desde abajo. */
 .stories {
   position: relative;
-  padding-bottom: 196px;
-}
-
-/* Siempre una pantalla de alto, así abrir o cerrar historias no mueve lo de debajo. */
-@media (min-width: 761px) {
-  .stories {
-    min-height: calc(100svh - var(--header-h));
-  }
+  padding-bottom: 176px;
 }
 
 .grass {
@@ -310,7 +303,7 @@
   }
 
   .stories {
-    padding-bottom: 128px;
+    padding-bottom: 116px;
   }
 
   .photos {

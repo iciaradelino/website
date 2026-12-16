@@ -109,7 +109,6 @@ export default async function V2Home({ params }: PageProps) {
             </div>
             <div className={ui.body}>
               <StoryAccordion
-                readLabel={t.stories.read}
                 stories={[featured, ...listed].filter(Boolean).map((story) => ({
                   id: story.id,
                   href: storyHref(story.slug),
@@ -118,7 +117,6 @@ export default async function V2Home({ params }: PageProps) {
                   summary: story.summary,
                   excerpt: storyExcerpt(story),
                   minutes: readingMinutes(story),
-                  minRead: t.base.stories.minRead(readingMinutes(story)),
                 }))}
               />
             </div>

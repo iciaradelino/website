@@ -1,5 +1,10 @@
 /* Lista de historias que se abren y se cierran. */
 .list {
+  box-sizing: content-box;
+}
+
+/* La línea de cierre va bajo la última historia, no al fondo del hueco reservado. */
+.item:last-child {
   border-bottom: 1px solid var(--rule);
 }
 
@@ -95,7 +100,7 @@
 .firstLine {
   display: block;
   max-width: 20em;
-  padding-top: 4px;
+  padding: 20px 0 36px;
   font-family: var(--serif);
   font-size: clamp(28px, 2.9vw, 42px);
   line-height: 1.12;
@@ -104,27 +109,6 @@
 }
 
 .firstLine:hover {
-  color: var(--accent);
-}
-
-.meta {
-  display: flex;
-  gap: 24px;
-  align-items: baseline;
-  padding: 16px 0 28px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.read {
-  font-size: 15px;
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
-}
-
-.read:hover {
   color: var(--accent);
 }
 
@@ -144,6 +128,7 @@
   }
 
   .firstLine {
+    padding: 14px 0 28px;
     font-size: 28px;
   }
 }

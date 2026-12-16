@@ -21,7 +21,6 @@ const es = {
     all: (n: number) => `Las ${n} historias`,
     pageLine: (n: number) => `${n} relatos y poemas, cada uno con su primera frase.`,
     back: "Todas las historias",
-    read: "Leer",
   },
   photos: {
     heading: "Fotografías",
@@ -60,7 +59,6 @@ const en: V2Copy = {
     all: (n: number) => `All ${n} stories`,
     pageLine: (n: number) => `${n} stories and poems, each listed by its first line.`,
     back: "All stories",
-    read: "Read",
   },
   photos: {
     heading: "Photographs",
