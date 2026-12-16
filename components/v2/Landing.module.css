@@ -79,7 +79,7 @@
 /* Historias: una tira de hierba alta a plumilla, como el bosque del pie, crece desde abajo. */
 .stories {
   position: relative;
-  padding-bottom: 240px;
+  padding-bottom: 196px;
 }
 
 .grass {
@@ -181,10 +181,10 @@
 }
 
 /*
- * Las fotos usan la misma retícula de 12 columnas que el resto de la página,
- * así sus bordes caen sobre las mismas líneas: la grande ocupa las columnas 5
- * a 10 en dos filas; dos cuadradas, las columnas 11 y 12; y debajo, seis
- * cuadradas de dos columnas cada una. El título comparte las columnas 1 a 4.
+ * Las fotos, sin recortar, usan la misma retícula de 12 columnas que el resto
+ * de la página: la grande ocupa las columnas 5 a 12 y, debajo, seis fotos de
+ * dos columnas cada una. Cada marco toma la proporción de su foto. El título
+ * comparte las columnas 1 a 4 con la grande.
  */
 .photoGrid {
   grid-column: 1 / -1;
@@ -196,22 +196,10 @@
 
 .photoGrid li {
   grid-column: span 2;
-  aspect-ratio: 1 / 1;
 }
 
 .photoGrid li:nth-child(1) {
-  grid-column: 5 / span 6;
-  grid-row: 1 / span 2;
-  aspect-ratio: auto;
-}
-
-.photoGrid li:nth-child(2),
-.photoGrid li:nth-child(3) {
-  grid-column: 11 / span 2;
-}
-
-.photoGrid li:nth-child(4) {
-  grid-column: 1 / span 2;
+  grid-column: 5 / -1;
 }
 
 /* El título de la sección queda encima de la retícula de fotos, en su hueco. */
@@ -231,12 +219,13 @@
   background: var(--rule);
 }
 
+/* Al pasar por encima, la foto se atenúa un poco; nunca se recorta. */
 .photoBox img {
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.3s ease;
 }
 
 .photoLink:hover .photoBox img {
-  transform: scale(1.03);
+  opacity: 0.82;
 }
 
 .photoBox {
@@ -397,7 +386,7 @@
   }
 
   .stories {
-    padding-bottom: 150px;
+    padding-bottom: 128px;
   }
 
   .photos {
@@ -431,16 +420,12 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .photoGrid li,
   .photoGrid li:nth-child(n) {
     grid-column: auto;
-    grid-row: auto;
-    aspect-ratio: 1 / 1;
   }
 
   .photoGrid li:nth-child(1) {
     grid-column: 1 / -1;
-    aspect-ratio: 16 / 9;
   }
 
   .photoGrid li:nth-child(n + 6) {

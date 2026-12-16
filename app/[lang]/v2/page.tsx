@@ -26,20 +26,18 @@ const CAROUSEL = [
 ];
 
 /**
- * Fotos de la sección de fotografías, todas sobre la retícula de 12 columnas:
- * una grande (6 columnas × 2 filas), dos cuadradas a su derecha y una fila de
- * seis cuadradas debajo (2 columnas cada una), así todos los bordes coinciden.
+ * Fotos de la sección de fotografías, sin recortar: cada una se muestra con su
+ * proporción original (todas son 16:9). Una grande en las columnas 5 a 12 y,
+ * debajo, una fila de seis de dos columnas cada una, todas sobre la retícula.
  */
 const SECTION_PHOTOS = [
   "senal-mar",
   "calle-de-noche",
-  "rebano-ovejas",
   "duna",
   "gasolinera-abandonada",
   "skater",
   "puerto-noche",
   "carretera-atardecer",
-  "local-de-noche",
 ];
 
 /** Las historias que se listan bajo la destacada (la destacada es la primera). */
@@ -146,14 +144,14 @@ export default async function V2Home({ params }: PageProps) {
             </div>
             <ul className={styles.photoGrid}>
               {sectionPhotos.map((photo, i) => (
-                <li key={photo.id}>
+                <li key={photo.id} style={{ aspectRatio: `${photo.width} / ${photo.height}` }}>
                   <Link href={v2Path(lang, "/fotos")} aria-label={photo.alt} className={styles.photoLink}>
                     <FadeIn className={styles.photoBox}>
                       <Image
                         src={photo.src!}
                         alt=""
                         fill
-                        sizes={i === 0 ? "(min-width: 761px) 45vw, 100vw" : "(min-width: 761px) 15vw, 50vw"}
+                        sizes={i === 0 ? "(min-width: 761px) 60vw, 100vw" : "(min-width: 761px) 15vw, 50vw"}
                         className={styles.cover}
                       />
                     </FadeIn>
