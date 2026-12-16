@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FadeIn } from "@/components/v2/FadeIn";
+import { PhotoShowcase } from "@/components/v2/PhotoShowcase";
 import { FilmShowcase } from "@/components/v2/FilmShowcase";
 import { Footer } from "@/components/v2/Footer";
 import { Header } from "@/components/v2/Header";
@@ -26,9 +27,8 @@ const CAROUSEL = [
 ];
 
 /**
- * Fotos de la sección de fotografías, sin recortar: cada una se muestra con su
- * proporción original (todas son 16:9). Una grande en las columnas 5 a 12 y,
- * debajo, una fila de seis de dos columnas cada una, todas sobre la retícula.
+ * Fotos de la sección de fotografías, sin recortar (todas son 16:9): la elegida
+ * se ve en grande y las flechas recorren la fila de debajo.
  */
 const SECTION_PHOTOS = [
   "senal-mar",
@@ -38,6 +38,11 @@ const SECTION_PHOTOS = [
   "skater",
   "puerto-noche",
   "carretera-atardecer",
+  "local-de-noche",
+  "tienda-sombreros",
+  "pescador-mar",
+  "molino-viento",
+  "tormenta-rayo",
 ];
 
 /** Las historias que se listan bajo la destacada (la destacada es la primera). */
@@ -142,23 +147,9 @@ export default async function V2Home({ params }: PageProps) {
                 {t.photos.all(photos.length)}
               </Link>
             </div>
-            <ul className={styles.photoGrid}>
-              {sectionPhotos.map((photo, i) => (
-                <li key={photo.id} style={{ aspectRatio: `${photo.width} / ${photo.height}` }}>
-                  <Link href={v2Path(lang, "/fotos")} aria-label={photo.alt} className={styles.photoLink}>
-                    <FadeIn className={styles.photoBox}>
-                      <Image
-                        src={photo.src!}
-                        alt=""
-                        fill
-                        sizes={i === 0 ? "(min-width: 761px) 60vw, 100vw" : "(min-width: 761px) 15vw, 50vw"}
-                        className={styles.cover}
-                      />
-                    </FadeIn>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className={styles.photoGrid}>
+              <PhotoShowcase photos={sectionPhotos} all={photos.filter((p) => p.src)} />
+            </div>
           </div>
         </section>
 

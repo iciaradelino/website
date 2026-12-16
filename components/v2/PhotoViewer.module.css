@@ -1,0 +1,5 @@
+/* La vista ampliada va siempre sobre fondo oscuro, también en el esquema claro. */
+.viewer {
+  color: #ededea;
+  --accent-light: #a9c7b1;
+}

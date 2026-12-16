@@ -1,0 +1,136 @@
+/*
+ * Sobre la retícula de 12 columnas: la foto grande en las columnas 5 a 12, las
+ * flechas abajo en las columnas 1 a 4 y, debajo, la fila a todo el ancho. Cada
+ * foto de la fila mide lo mismo que dos columnas, así sus bordes coinciden.
+ */
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--g);
+}
+
+.big {
+  position: relative;
+  grid-column: 5 / -1;
+  grid-row: 1;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--rule);
+  cursor: zoom-in;
+}
+
+.image {
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+
+.big:hover .image,
+.thumb:hover .image {
+  opacity: 0.85;
+}
+
+/* La foto nueva aparece sobre la anterior. */
+.enter {
+  animation: enter 0.45s ease both;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+  }
+}
+
+.nav {
+  grid-column: 1 / span 4;
+  grid-row: 1;
+  align-self: end;
+  display: flex;
+  gap: 8px;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.arrow:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* La fila: muestra unas cuantas y se desliza para enseñar las demás. */
+.window {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin-top: var(--g);
+  padding-bottom: 10px;
+  overflow: hidden;
+}
+
+.track {
+  --item: calc((100% - (var(--per) - 1) * var(--g)) / var(--per));
+  display: flex;
+  gap: var(--g);
+  transform: translateX(calc(var(--first) * -1 * (var(--item) + var(--g))));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.item {
+  position: relative;
+  flex: 0 0 var(--item);
+}
+
+.thumb {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  background: var(--rule);
+}
+
+/* La que se ve en grande, marcada con una línea verde debajo. */
+.item:has(.current)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  border-bottom: 2px solid var(--accent);
+}
+
+@media (max-width: 760px) {
+  .big {
+    grid-column: 1 / -1;
+  }
+
+  .window {
+    grid-row: 2;
+  }
+
+  .nav {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: end;
+    margin-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .image {
+    transition: none;
+  }
+
+  .enter {
+    animation: none;
+  }
+}

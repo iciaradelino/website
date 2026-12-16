@@ -1,11 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import { Lightbox } from "@/components/Lightbox";
 import type { Photo } from "@/lib/photos";
 import { useDictionary } from "@/lib/useLang";
 import { FadeIn } from "./FadeIn";
+import { usePhotoViewer } from "./PhotoViewer";
 import styles from "./PhotoMasonry.module.css";
 
 /** Reparte las fotos en columnas, cada una en la más corta, sin recortarlas. */
@@ -23,7 +22,7 @@ function distribute(photos: Photo[], count: number) {
 export function PhotoMasonry({ photos }: { photos: Photo[] }) {
   const enlargeLabel = useDictionary().photos.enlarge;
   const viewable = photos.filter((photo) => photo.src);
-  const [open, setOpen] = useState<number | null>(null);
+  const { open, viewer } = usePhotoViewer(viewable);
 
   const layout = (count: number, className: string) => (
     <div className={`${styles.grid} ${className}`}>
@@ -34,7 +33,7 @@ export function PhotoMasonry({ photos }: { photos: Photo[] }) {
               <button
                 type="button"
                 className={styles.zoom}
-                onClick={() => setOpen(viewable.indexOf(photo))}
+                onClick={(event) => open(viewable.indexOf(photo), event.currentTarget)}
                 aria-label={enlargeLabel(photo.alt)}
               >
                 <FadeIn>
@@ -59,7 +58,7 @@ export function PhotoMasonry({ photos }: { photos: Photo[] }) {
     <>
       {layout(3, styles.wide)}
       {layout(2, styles.narrow)}
-      <Lightbox photos={viewable} index={open} onChange={setOpen} />
+      {viewer}
     </>
   );
 }

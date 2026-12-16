@@ -180,30 +180,16 @@
   padding: 120px 0 64px;
 }
 
-/*
- * Las fotos, sin recortar, usan la misma retícula de 12 columnas que el resto
- * de la página: la grande ocupa las columnas 5 a 12 y, debajo, seis fotos de
- * dos columnas cada una. Cada marco toma la proporción de su foto. El título
- * comparte las columnas 1 a 4 con la grande.
- */
+/* Las fotos ocupan toda la retícula; el título comparte las columnas 1 a 4. */
 .photoGrid {
   grid-column: 1 / -1;
   grid-row: 1;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--g);
-}
-
-.photoGrid li {
-  grid-column: span 2;
-}
-
-.photoGrid li:nth-child(1) {
-  grid-column: 5 / -1;
 }
 
 /* El título de la sección queda encima de la retícula de fotos, en su hueco. */
 .photos .photosHead {
+  position: relative;
+  top: 0;
   grid-row: 1;
   z-index: 1;
 }
@@ -417,19 +403,7 @@
 
   .photoGrid {
     grid-row: 2;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .photoGrid li:nth-child(n) {
-    grid-column: auto;
-  }
-
-  .photoGrid li:nth-child(1) {
-    grid-column: 1 / -1;
-  }
-
-  .photoGrid li:nth-child(n + 6) {
-    display: none;
+    margin-top: 32px;
   }
 
   .aboutPhoto,
