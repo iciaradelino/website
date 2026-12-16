@@ -82,6 +82,13 @@
   padding-bottom: 196px;
 }
 
+/* Siempre una pantalla de alto, así abrir o cerrar historias no mueve lo de debajo. */
+@media (min-width: 761px) {
+  .stories {
+    min-height: calc(100svh - var(--header-h));
+  }
+}
+
 .grass {
   position: absolute;
   left: 0;
@@ -104,75 +111,6 @@
   left: var(--m);
   right: var(--m);
   border-top: 1px solid var(--rule);
-}
-
-.featured {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.firstLine {
-  margin-bottom: 16px;
-  font-family: var(--serif);
-  font-size: clamp(30px, 3.35vw, 48px);
-  line-height: 1.12;
-  letter-spacing: -0.015em;
-}
-
-.featured:hover .firstLine,
-.featured:hover .featuredTitle {
-  color: var(--accent);
-}
-
-.featuredTitle {
-  font-size: 16px;
-  transition: color 0.2s ease;
-}
-
-.featuredSummary {
-  max-width: 34em;
-  font-size: 15px;
-  color: var(--muted);
-}
-
-.minutes {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.storyList {
-  margin-top: 56px;
-}
-
-.storyRow {
-  display: grid;
-  grid-template-columns: 3fr 4fr 1fr;
-  gap: var(--g);
-  align-items: baseline;
-  padding: 18px 0;
-  border-top: 1px solid var(--rule);
-}
-
-.storyTitle {
-  font-family: var(--serif);
-  font-size: 22px;
-  line-height: 1.2;
-}
-
-.storyRow:hover .storyTitle {
-  color: var(--accent);
-}
-
-.storySummary {
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.storyMinutes {
-  font-size: 13px;
-  color: var(--muted);
-  text-align: right;
 }
 
 /* Fotografías: más aire arriba para separarla de la hierba. */
@@ -379,27 +317,10 @@
     padding-top: 72px;
   }
 
-  .firstLine {
-    font-size: 28px;
-  }
 
-  .storyList {
-    margin-top: 32px;
-  }
 
-  .storyRow {
-    grid-template-columns: 1fr auto;
-    row-gap: 6px;
-  }
 
-  .storyTitle {
-    font-size: 20px;
-  }
 
-  .storySummary {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
 
   .photoGrid {
     grid-row: 2;

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FadeIn } from "@/components/v2/FadeIn";
+import { StoryAccordion } from "@/components/v2/StoryAccordion";
 import { PhotoShowcase } from "@/components/v2/PhotoShowcase";
 import { FilmShowcase } from "@/components/v2/FilmShowcase";
 import { Footer } from "@/components/v2/Footer";
@@ -45,7 +46,7 @@ const SECTION_PHOTOS = [
   "tormenta-rayo",
 ];
 
-/** Las historias que se listan bajo la destacada (la destacada es la primera). */
+/** Las historias de la portada, después de la primera; cada una se abre para ver más. */
 const LISTED_STORIES = ["el-limite-de-un-poeta", "algas", "la-incertidumbre-del-calor"];
 
 const byFile = (photos: Photo[], name: string) =>
@@ -107,31 +108,19 @@ export default async function V2Home({ params }: PageProps) {
               </Link>
             </div>
             <div className={ui.body}>
-              {featured ? (
-                <Link href={storyHref(featured.slug)} className={styles.featured}>
-                  <p className={styles.firstLine} lang={featured.lang}>
-                    {storyExcerpt(featured)}
-                  </p>
-                  <p className={styles.featuredTitle} lang={featured.lang}>
-                    {featured.title}
-                  </p>
-                  <p className={styles.featuredSummary}>{featured.summary}</p>
-                  <p className={styles.minutes}>{t.base.stories.minRead(readingMinutes(featured))}</p>
-                </Link>
-              ) : null}
-              <ul className={styles.storyList}>
-                {listed.map((story) => (
-                  <li key={story.id}>
-                    <Link href={storyHref(story.slug)} className={styles.storyRow}>
-                      <span className={styles.storyTitle} lang={story.lang}>
-                        {story.title}
-                      </span>
-                      <span className={styles.storySummary}>{story.summary}</span>
-                      <span className={styles.storyMinutes}>{readingMinutes(story)} min</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <StoryAccordion
+                readLabel={t.stories.read}
+                stories={[featured, ...listed].filter(Boolean).map((story) => ({
+                  id: story.id,
+                  href: storyHref(story.slug),
+                  lang: story.lang,
+                  title: story.title,
+                  summary: story.summary,
+                  excerpt: storyExcerpt(story),
+                  minutes: readingMinutes(story),
+                  minRead: t.base.stories.minRead(readingMinutes(story)),
+                }))}
+              />
             </div>
           </div>
           <div className={styles.grass} aria-hidden />
