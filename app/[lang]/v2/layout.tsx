@@ -5,6 +5,7 @@ import theme from "@/components/v2/theme.module.css";
 const newsreader = Newsreader({
   subsets: ["latin"],
   axes: ["opsz"],
+  style: ["normal", "italic"],
   variable: "--font-v2-serif",
   display: "swap",
 });
